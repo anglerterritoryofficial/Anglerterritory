@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142019">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>AnglerTerritory</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#101812;color:#fff;
+font-family:Arial,sans-serif;padding-bottom:90px
+}
+header{
+padding:24px 12px;text-align:center;
+background:#080e09;border-bottom:2px solid #bda15b
+}
+h1{font-size:28px;margin:0}
+.gold{color:#d5b66b}
+.green{color:#a6bf70}
+.tag{font-size:12px;letter-spacing:3px;color:#d5b66b}
+main{max-width:800px;margin:auto;padding:16px}
+.hero{
+background:linear-gradient(135deg,#34472b,#17251b);
+padding:25px;border-radius:18px;margin-bottom:20px
+}
+.grid{
+display:grid;grid-template-columns:1fr 1fr;gap:12px
+}
+button,a{font:inherit}
+.tile{
+background:#203024;border:1px solid #46583a;
+border-radius:14px;padding:20px 12px;color:white;
+text-align:left;min-height:125px;cursor:pointer
+}
+.tile span{font-size:30px;display:block;margin-bottom:12px}
+small{color:#b9c6b6;display:block;margin-top:8px}
+.action{
+display:block;width:100%;padding:14px;
+background:#a6bf70;color:#101812;border:0;
+border-radius:10px;font-weight:bold;
+text-align:center;text-decoration:none;cursor:pointer
+}
+.panel{
+background:#203024;padding:18px;
+border-radius:12px;margin-bottom:12px
+}
+nav{
+position:fixed;bottom:0;left:0;right:0;
+display:flex;background:#111d15;
+border-top:1px solid #566749;
+padding-bottom:env(safe-area-inset-bottom)
+}
+nav button{
+flex:1;background:none;color:#d5b66b;
+border:0;padding:16px 3px;font-size:12px
+}
+input,select{
+width:100%;padding:13px;margin:8px 0 15px;
+background:#101812;color:white;
+border:1px solid #657557;border-radius:8px;
+font-size:16px
+}
+p{line-height:1.5}
+</style>
+</head>
+<body>
+
+<header>
+<h1>ANGLER<span class="gold">TERRITORY</span></h1>
+<p class="tag">PREDATOR • CARP</p>
+<small>Your waters. Your passion. Your territory.</small>
+</header>
+
+<main id="content"></main>
+
+<nav>
+<button onclick="home()">🏠<br>Home</button>
+<button onclick="deals()">🏷️<br>Deals</button>
+<button onclick="guides()">🎣<br>Guides</button>
+<button onclick="catches()">🐟<br>Catches</button>
+<button onclick="premium()">⭐<br>Plus</button>
+</nav>
+
+<script>
+const content=document.getElementById('content');
+
+function home(){
+content.innerHTML=`
+<div class="hero">
+<small>WELCOME TO ANGLERTERRITORY</small>
+<h2>Your next fishing adventure.</h2>
+<p>The home of predator and carp fishing.</p>
+<button class="action" onclick="deals()">Explore tackle deals</button>
+</div>
+<div class="grid">
+<button class="tile" onclick="zone('Predator')">
+<span>🐟</span><b>Predator Territory</b>
+<small>Pike, lure and deadbait fishing</small></button>
+<button class="tile" onclick="zone('Carp')">
+<span>🎣</span><b>Carp Territory</b>
+<small>Carp tackle and techniques</small></button>
+<button class="tile" onclick="deals()">
+<span>🏷️</span><b>Tackle Territory</b>
+<small>Save money on fishing gear</small></button>
+<button class="tile" onclick="guides()">
+<span>🪝</span><b>Bait & Rigs</b>
+<small>Learn fishing techniques</small></button>
+<button class="tile" onclick="catches()">
+<span>📸</span><b>Catch Diary</b>
+<small>Record your personal bests</small></button>
+<button class="tile" onclick="premium()">
+<span>⭐</span><b>Territory Plus</b>
+<small>Premium membership</small></button>
+<button class="tile" onclick="coming('Fishing Maps')">
+<span>📍</span><b>Fishing Maps</b>
+<small>Coming soon</small></button>
+<button class="tile" onclick="coming('Marketplace')">
+<span>🛒</span><b>Marketplace</b>
+<small>Coming soon</small></button>
+</div>`;
+}
+
+function zone(name){
+content.innerHTML=`
+<h2 class="gold">${name} Territory</h2>
+<div class="panel">
+<h3>Tackle and equipment</h3>
+<button class="action" onclick="deals()">Browse tackle</button>
+</div>
+<div class="panel">
+<h3>Bait and rig guides</h3>
+<button class="action" onclick="guides()">View guides</button>
+</div>
+<div class="panel">
+<h3>Record your catches</h3>
+<button class="action" onclick="catches()">Catch diary</button>
+</div>`;
+}
+
+function deals(){
+content.innerHTML=`
+<h2 class="gold">Tackle Territory</h2>
+<p>Affordable fishing equipment for predator and carp anglers.</p>
+<div class="panel">
+<h3>Angling Direct</h3>
+<p>Browse rods, reels, lures, braid and terminal tackle.</p>
+<a class="action" href="https://www.anglingdirect.co.uk/" target="_blank" rel="noopener">Visit retailer</a>
+</div>
+<div class="panel">
+<h3>Glasgow Angling Centre</h3>
+<p>Explore fishing tackle and equipment.</p>
+<a class="action" href="https://www.fishingmegastore.com/" target="_blank" rel="noopener">Visit retailer</a>
+</div>
+<small>Verified deals and affiliate offers coming soon. These are currently ordinary retailer links.</small>`;
+}
+
+function guides(){
+content.innerHTML=`
+<h2 class="gold">Bait & Rigs</h2>
+<div class="panel">
+<h3>Pike deadbaiting</h3>
+<p>Use suitable bite-resistant wire traces, strong tackle, a large landing net, an unhooking mat and long forceps.</p>
+</div>
+<div class="panel">
+<h3>Predator lure fishing</h3>
+<p>Match lure weight to your rod rating. Use a suitable bite-resistant trace when targeting pike.</p>
+</div>
+<div class="panel">
+<h3>Carp fishing</h3>
+<p>Explore boilies, pellets and fish-safe hair rigs. Always follow local fishery rules.</p>
+</div>`;
+}
+
+function catches(){
+content.innerHTML=`
+<h2 class="gold">My Catch Diary</h2>
+<div class="panel">
+<form id="catchForm">
+<label>Species</label>
+<select id="species">
+<option>Pike</option>
+<option>Carp</option>
+<option>Perch</option>
+<option>Other</option>
+</select>
+<label>Weight (lb)</label>
+<input id="weight" type="number" min="0.1" step="0.1" required>
+<label>Location</label>
+<input id="location" maxlength="100" placeholder="Fishing location">
+<button class="action" type="submit">Save catch</button>
+</form>
+</div>
+<h3>My catches</h3>
+<div id="records"></div>
+<small>Catches are saved on this device only.</small>`;
+document.getElementById('catchForm').onsubmit=function(e){
+e.preventDefault();
+try{
+let records=JSON.parse(localStorage.getItem('atCatches')||'[]');
+records.unshift({
+species:document.getElementById('species').value,
+weight:document.getElementById('weight').value,
+location:document.getElementById('location').value,
+date:new Date().toLocaleDateString('en-GB')
+});
+localStorage.setItem('atCatches',JSON.stringify(records));
+catches();
+}catch(e){alert('Unable to save catch on this device.')}
+};
+try{
+let records=JSON.parse(localStorage.getItem('atCatches')||'[]');
+records.forEach(r=>{
+let item=document.createElement('div');
+item.className='panel';
+item.textContent=r.species+' • '+r.weight+' lb • '+r.location+' • '+r.date;
+document.getElementById('records').appendChild(item);
+});
+}catch(e){}
+}
+
+function premium(){
+content.innerHTML=`
+<div class="panel">
+<h2 class="gold">TERRITORY PLUS</h2>
+<h1>£2.99 / month</h1>
+<p>✓ Personalised tackle alerts</p>
+<p>✓ Advanced catch statistics</p>
+<p>✓ Private fishing maps</p>
+<p>✓ Advert-free experience</p>
+<p class="green">Coming soon</p>
+<small>Proposed membership. Payments are not enabled.</small>
+</div>`;
+}
+
+function coming(name){
+content.innerHTML='<h2 class="gold">'+name+'</h2><div class="panel">Coming in a future update.</div><button class="action" onclick="home()">Return home</button>';
+}
+
+home();
+</script>
+</body>
+</html>
